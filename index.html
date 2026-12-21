@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IziClik – On apprend en s'amusant</title>
+<meta property="og:title" content="IziClik – On apprend en s'amusant">
+<meta property="og:description" content="L'informatique pour les enfants, en Tunisie, depuis 1995.">
+<meta property="og:image" content="miniature.jpg">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;
+       background:radial-gradient(1200px 800px at 70% 30%,#2a3f6e 0%,#14213f 55%,#0b1226 100%);font-family:Nunito,'Segoe UI',system-ui,sans-serif;color:#fff}
+  .cadre{position:relative;width:min(1100px,100%);aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;
+         box-shadow:0 30px 60px -20px rgba(0,0,0,.7)}
+  .cadre>*{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .couv{background:url(miniature.jpg) center/cover no-repeat;cursor:pointer;border:0;padding:0}
+  .bouton{position:absolute;left:50%;top:50%;width:clamp(72px,12vw,130px);aspect-ratio:1;margin:calc(clamp(72px,12vw,130px)/-2) 0 0 calc(clamp(72px,12vw,130px)/-2);
+          border-radius:50%;background:#E26F2A;box-shadow:0 10px 0 #a94a12,0 24px 40px rgba(0,0,0,.5);display:grid;place-items:center;
+          transition:transform .15s}
+  .bouton:after{content:'';margin-left:7%;border-left:clamp(26px,4.4vw,48px) solid #fff;border-top:clamp(16px,2.8vw,30px) solid transparent;border-bottom:clamp(16px,2.8vw,30px) solid transparent}
+  .couv:hover .bouton{transform:scale(1.08)}
+  .couv:focus-visible{outline:4px solid #FFC83D}
+  .halo{position:absolute;left:50%;top:50%;width:clamp(72px,12vw,130px);aspect-ratio:1;margin:calc(clamp(72px,12vw,130px)/-2) 0 0 calc(clamp(72px,12vw,130px)/-2);
+        border-radius:50%;border:5px solid #FFC83D;animation:pouls 1.8s ease-out infinite;pointer-events:none}
+  @keyframes pouls{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+  p{font-weight:800;font-size:clamp(14px,2vw,20px);color:#dbe6ff;text-align:center}
+  p b{color:#FFC83D}
+</style>
+</head>
+<body>
+<div class="cadre" id="cadre">
+  <button class="couv" id="couv" aria-label="Lancer la vidéo">
+    <i class="halo"></i><span class="bouton"></span>
+  </button>
+</div>
+<p><b>IziClik</b> – On apprend en s'amusant &nbsp;·&nbsp; (+216) 25 321 559 &nbsp;·&nbsp; info@iziclik.com</p>
+
+<script>
+/* Pour la mise en ligne : mettre ici l'identifiant de la vidéo YouTube
+   (la partie après « v= » dans l'adresse, ex. « dQw4w9WgXcQ »).
+   Laissé vide, la page lit le fichier vidéo local, pour l'aperçu. */
+const VIDEO_ID = 'jMm3MLbZSWk';
+const FICHIER_LOCAL = '../film-iziclik-sans-ecran6/sortie-18dec/IziClik - On apprend en s\'amusant (version tunisienne).mp4';
+
+document.getElementById('couv').addEventListener('click', () => {
+  const cadre = document.getElementById('cadre');
+  cadre.innerHTML = '';
+  if (VIDEO_ID) {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + VIDEO_ID + '?autoplay=1&rel=0';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true; f.title = 'IziClik – On apprend en s\'amusant';
+    cadre.appendChild(f);
+  } else {
+    const v = document.createElement('video');
+    v.src = encodeURI(FICHIER_LOCAL); v.controls = true; v.autoplay = true; v.playsInline = true;
+    cadre.appendChild(v);
+  }
+});
+</script>
+</body>
+</html>
