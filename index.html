@@ -19,6 +19,7 @@
           border-radius:50%;background:#E26F2A;box-shadow:0 10px 0 #a94a12,0 24px 40px rgba(0,0,0,.5);display:grid;place-items:center;
           transition:transform .15s}
   .bouton:after{content:'';margin-left:7%;border-left:clamp(26px,4.4vw,48px) solid #fff;border-top:clamp(16px,2.8vw,30px) solid transparent;border-bottom:clamp(16px,2.8vw,30px) solid transparent}
+  .couv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
   .couv:hover .bouton{transform:scale(1.08)}
   .couv:focus-visible{outline:4px solid #FFC83D}
   .halo{position:absolute;left:50%;top:50%;width:clamp(72px,12vw,130px);aspect-ratio:1;margin:calc(clamp(72px,12vw,130px)/-2) 0 0 calc(clamp(72px,12vw,130px)/-2);
@@ -31,6 +32,7 @@
 <body>
 <div class="cadre" id="cadre">
   <button class="couv" id="couv" aria-label="Lancer la vidéo">
+    <video src="accueil-boucle.mp4" poster="miniature.jpg" autoplay muted loop playsinline preload="auto"></video>
     <i class="halo"></i><span class="bouton"></span>
   </button>
 </div>
