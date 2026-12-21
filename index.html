@@ -43,21 +43,44 @@
 const VIDEO_ID = 'jMm3MLbZSWk';
 const FICHIER_LOCAL = '../film-iziclik-sans-ecran6/sortie-18dec/IziClik - On apprend en s\'amusant (version tunisienne).mp4';
 
-document.getElementById('couv').addEventListener('click', () => {
-  const cadre = document.getElementById('cadre');
+const COUVERTURE = document.getElementById('cadre').innerHTML;   /* miniature + bouton, gardés pour les remettre à la fin */
+const cadre = document.getElementById('cadre');
+let apiPrete = null, lecteur = null;
+
+function chargerApi() {
+  if (apiPrete) return apiPrete;
+  apiPrete = new Promise((ok) => {
+    if (window.YT && YT.Player) return ok();
+    const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s);
+    window.onYouTubeIframeAPIReady = ok;
+  });
+  return apiPrete;
+}
+
+function montrerCouverture() {            /* la miniature avec son bouton revient */
+  if (lecteur) { try { lecteur.destroy(); } catch (e) {} lecteur = null; }
+  cadre.innerHTML = COUVERTURE;
+  document.getElementById('couv').addEventListener('click', lancer);
+}
+
+async function lancer() {
   cadre.innerHTML = '';
   if (VIDEO_ID) {
-    const f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/' + VIDEO_ID + '?autoplay=1&rel=0';
-    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-    f.allowFullscreen = true; f.title = 'IziClik – On apprend en s\'amusant';
-    cadre.appendChild(f);
+    const cible = document.createElement('div'); cadre.appendChild(cible);
+    await chargerApi();
+    lecteur = new YT.Player(cible, {
+      videoId: VIDEO_ID, host: 'https://www.youtube-nocookie.com',
+      playerVars: { autoplay: 1, rel: 0, cc_load_policy: 0, hl: 'fr', playsinline: 1 },
+      events: { onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED) montrerCouverture(); } },
+    });
   } else {
     const v = document.createElement('video');
     v.src = encodeURI(FICHIER_LOCAL); v.controls = true; v.autoplay = true; v.playsInline = true;
+    v.addEventListener('ended', montrerCouverture);
     cadre.appendChild(v);
   }
-});
+}
+document.getElementById('couv').addEventListener('click', lancer);
 </script>
 </body>
 </html>
